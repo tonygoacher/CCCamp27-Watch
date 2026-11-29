@@ -224,7 +224,7 @@ def create_issue(title: str, body: str) -> None:
             "X-GitHub-Api-Version": "2022-11-28",
             "User-Agent": "CCCamp27-Watch",
         },
-        json={"title": title, "body": body},
+        json={"title": title, "body": body, "assignees": ["tonygoacher"]},
         timeout=30,
     )
     response.raise_for_status()
