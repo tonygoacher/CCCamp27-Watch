@@ -5,18 +5,19 @@ A GitHub Actions project that watches public information about **Chaos Communica
 ## Sources
 
 - Official [CCC Event Blog](https://events.ccc.de/) Atom feed.
-- Additional RSS/Atom feeds in `config/feeds.json`.
-- Public DuckDuckGo HTML search for phrases such as `CCCamp27` and `Chaos Communication Camp 2027`.
+- Reddit search RSS feeds for `CCCamp27` and `Chaos Communication Camp 2027`.
+- Public DuckDuckGo HTML search for general web results and indexed Mastodon/Reddit posts.
+- Hacker News stories and comments via the public [Algolia HN Search API](https://hn.algolia.com/api).
 
-The official blog is the primary source. Community posts are leads, not confirmed official announcements.
+The official blog is the primary source. Community posts are useful early signals, not confirmed official announcements.
 
 ## Operation
 
 - Daily scan at 09:00 UTC; can also be started manually from **Actions → CCCamp27 Watch → Run workflow**.
-- Feed and search results are keyword-filtered and deduplicated by URL.
+- Results are filtered for Camp 2027 relevance and deduplicated by URL.
 - New findings are grouped into one GitHub Issue per scan.
-- Seen URLs are saved in `data/seen.json` and committed by the workflow.
-- No API keys are required. Public search pages may occasionally rate-limit or change format.
+- Seen URLs are stored in `data/seen.json` and committed by the workflow.
+- No API keys are required for these sources.
 
 ## Setup
 
@@ -28,18 +29,20 @@ The workflow uses the automatically provided `GITHUB_TOKEN`, with repository con
 
 ## Configuration
 
-- `config/settings.json`: search phrases, request timeout, maximum results and age limit.
+- `config/settings.json`: search phrases, age limit, request timeout and result limits.
 - `config/feeds.json`: RSS/Atom feeds to monitor.
 - `data/seen.json`: deduplication history.
 
+The default age window is two years so that early planning discussions are not missed. Search results are best-effort: search engines and social platforms can change formats or rate-limit automated requests.
+
 ## Early community signal
 
-The 39C3 programme included a **Camp27 Family Village Kickoff** session:
+The 39C3 programme included a **Camp27 Family Village Kickoff** session, explicitly intended to lay groundwork for the 2027 camp:
 https://events.ccc.de/congress/2025/hub/en/event/detail/camp27-family-village-kickoff
 
 ## Limitations
 
-This is a lightweight public-web monitor, not a full social-media crawler. Private groups, logged-in posts and platforms that block automated access are not visible. Search results are best-effort; the feeds are more reliable. Findings include source links and excerpts, not AI-generated factual summaries.
+This is a lightweight public-web monitor, not a full social-media crawler. Private groups, logged-in posts and posts that are not publicly indexed will not be visible. Some platforms may block automated requests. Findings include source links and short excerpts; verify dates, prices, locations and claims at the original source.
 
 ## Licence
 
