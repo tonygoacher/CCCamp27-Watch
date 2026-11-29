@@ -1,0 +1,14 @@
+{
+  "search_terms": [
+    "\"Chaos Communication Camp 2027\"",
+    "\"Chaos Communication Camp\" 2027",
+    "CCCamp27",
+    "Camp27 CCC",
+    "#CCCamp27",
+    "#CCCamp2027"
+  ],
+  "max_results_per_query": 15,
+  "max_age_days": 180,
+  "request_timeout_seconds": 20,
+  "user_agent": "CCCamp27-Watch/1.0 (+https://github.com/tonygoacher/CCCamp27-Watch)"
+}
