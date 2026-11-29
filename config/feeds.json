@@ -1,0 +1,8 @@
+{
+  "feeds": [
+    {
+      "name": "CCC Event Blog",
+      "url": "https://events.ccc.de/feed/atom/"
+    }
+  ]
+}
