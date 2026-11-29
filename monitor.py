@@ -26,7 +26,7 @@ STATE_PATH = ROOT / "data" / "seen.json"
 SESSION = requests.Session()
 
 CAMP_RE = re.compile(
-    r"(chaos\\s+communication\\s+camp|\\bcccamp\\s*27\\b|\\bcamp\\s*27\\b)",
+    r"(chaos\s+communication\s+camp|\bcccamp\s*27\b|\bcamp\s*27\b)",
     re.IGNORECASE,
 )
 YEAR_RE = re.compile(r"(2027|#CCCamp27|#CCCamp2027)", re.IGNORECASE)
@@ -39,7 +39,7 @@ def load_json(path: Path) -> dict[str, Any]:
 
 def clean_text(value: str) -> str:
     value = re.sub(r"<[^>]+>", " ", value or "")
-    return re.sub(r"\\s+", " ", html.unescape(value)).strip()
+    return re.sub(r"\s+", " ", html.unescape(value)).strip()
 
 
 def parse_date(value: str | None) -> datetime | None:
@@ -204,7 +204,7 @@ def load_seen() -> set[str]:
 def save_seen(seen: set[str]) -> None:
     STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
     STATE_PATH.write_text(
-        json.dumps({"seen": sorted(seen)}, indent=2, ensure_ascii=False) + "\\n",
+        json.dumps({"seen": sorted(seen)}, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
 
@@ -213,7 +213,7 @@ def create_issue(title: str, body: str) -> None:
     token = os.environ.get("GITHUB_TOKEN")
     repository = os.environ.get("GITHUB_REPOSITORY")
     if not token or not repository:
-        print("[issue] Missing GitHub environment; report follows:\\n" + body)
+        print("[issue] Missing GitHub environment; report follows:\n" + body)
         return
 
     response = SESSION.post(
@@ -295,7 +295,7 @@ def main() -> int:
 
     create_issue(
         f"CCCamp27 Watch: {len(items)} new finding(s) — {now}",
-        "\\n".join(report),
+        "\n".join(report),
     )
     save_seen(seen | set(fresh))
     print(f"[result] Reported {len(items)} new item(s).")
