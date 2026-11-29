@@ -3,6 +3,14 @@
     {
       "name": "CCC Event Blog",
       "url": "https://events.ccc.de/feed/atom/"
+    },
+    {
+      "name": "Reddit search: CCCamp27",
+      "url": "https://www.reddit.com/search.rss?q=CCCamp27&sort=new"
+    },
+    {
+      "name": "Reddit search: Chaos Communication Camp 2027",
+      "url": "https://www.reddit.com/search.rss?q=%22Chaos%20Communication%20Camp%202027%22&sort=new"
     }
   ]
 }
