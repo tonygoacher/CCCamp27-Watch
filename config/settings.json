@@ -5,10 +5,18 @@
     "CCCamp27",
     "Camp27 CCC",
     "#CCCamp27",
-    "#CCCamp2027"
+    "#CCCamp2027",
+    "site:reddit.com/r/ CCCamp27",
+    "site:chaos.social CCCamp27",
+    "site:fosstodon.org CCCamp27",
+    "site:mastodon.social CCCamp27"
+  ],
+  "hacker_news_search_terms": [
+    "CCCamp27",
+    "\"Chaos Communication Camp 2027\""
   ],
   "max_results_per_query": 15,
-  "max_age_days": 180,
+  "max_age_days": 730,
   "request_timeout_seconds": 20,
   "user_agent": "CCCamp27-Watch/1.0 (+https://github.com/tonygoacher/CCCamp27-Watch)"
 }
